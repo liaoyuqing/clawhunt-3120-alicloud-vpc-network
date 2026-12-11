@@ -1,0 +1,6 @@
+COMMAND: cd modules/network; terraform validate -no-color
+----------------------------------------------------------------
+Success! The configuration is valid.
+
+
+EXIT_CODE=0

@@ -1,0 +1,10 @@
+COMMAND: terraform version
+----------------------------------------------------------------
+Terraform v1.12.2
+on windows_amd64
++ provider registry.terraform.io/aliyun/alicloud v1.294.0
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://developer.hashicorp.com/terraform/install
+
+EXIT_CODE=0

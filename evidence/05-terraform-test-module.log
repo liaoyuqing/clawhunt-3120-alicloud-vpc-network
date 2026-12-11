@@ -1,0 +1,16 @@
+COMMAND: cd modules/network; terraform test -no-color
+----------------------------------------------------------------
+tests\network.tftest.hcl... in progress
+  run "plan_shape_and_tags"... pass
+  run "plan_snat_only_app_subnets"... pass
+  run "reject_overlapping_app_and_data"... pass
+  run "reject_overlapping_app_subnets"... pass
+  run "reject_subnet_outside_vpc"... pass
+  run "reject_wrong_zone_count"... pass
+  run "reject_single_data_subnet"... pass
+tests\network.tftest.hcl... tearing down
+tests\network.tftest.hcl... pass
+
+Success! 7 passed, 0 failed.
+
+EXIT_CODE=0

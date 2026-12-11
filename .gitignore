@@ -1,0 +1,14 @@
+# Terraform 本地状态与缓存（不入库）
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+plan.out
+crash.log
+.terraform.lock.hcl
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

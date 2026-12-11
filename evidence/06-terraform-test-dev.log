@@ -1,0 +1,10 @@
+COMMAND: cd envs/dev; terraform test -no-color
+----------------------------------------------------------------
+tests\dev_plan.tftest.hcl... in progress
+  run "dev_plan_only_app_subnets_are_snat_targets"... pass
+tests\dev_plan.tftest.hcl... tearing down
+tests\dev_plan.tftest.hcl... pass
+
+Success! 1 passed, 0 failed.
+
+EXIT_CODE=0

@@ -1,0 +1,15 @@
+COMMAND: python scripts/plan_assert.py evidence/09-plan-dev.json
+----------------------------------------------------------------
+PASS  模块资源清单与预期一致  [alicloud_eip_address.nat, alicloud_eip_association.nat, alicloud_nat_gateway.this, alicloud_snat_entry.app, alicloud_vpc.this, alicloud_vswitch.app, alicloud_vswitch.data]
+PASS  SNAT source_vswitch_id 只引用应用子网  [alicloud_vswitch.app; count.index]
+PASS  唯一 EIP 关联到 NAT 网关（instance_type = Nat）  [instance_type=Nat, instance_id refs=alicloud_nat_gateway.this.id; alicloud_nat_gateway.this]
+PASS  NAT 网关挂在应用子网 app[0] 上  [alicloud_vswitch.app[0].id; alicloud_vswitch.app[0]; alicloud_vswitch.app]
+PASS  没有任何 EIP 直接关联到交换机（数据子网无公网 IP）
+PASS  plan 中 4 个交换机（2 应用 + 2 数据）  [module.network.alicloud_vswitch.app[0], module.network.alicloud_vswitch.app[1], module.network.alicloud_vswitch.data[0], module.network.alicloud_vswitch.data[1]]
+PASS  应用子网网段正确  [['10.20.0.0/20', '10.20.16.0/20']]
+PASS  数据子网网段正确  [['10.20.128.0/20', '10.20.144.0/20']]
+PASS  SNAT 条目数 = 应用子网数 = 2  [2]
+PASS  EIP 数量 = 1（唯一公网出口）  [1]
+SUMMARY: 10 passed, 0 failed
+
+EXIT_CODE=0

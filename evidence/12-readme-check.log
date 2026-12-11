@@ -1,0 +1,7 @@
+COMMAND: python scripts/readme_check.py
+----------------------------------------------------------------
+INFO  模块变量 8 个: name_prefix, env, vpc_cidr, zones, app_subnet_cidrs, data_subnet_cidrs, nat_eip_bandwidth, tags
+INFO  模块输出 9 个: vpc_id, app_subnet_ids, data_subnet_ids, app_subnet_cidrs, data_subnet_cidrs, nat_eip, nat_gateway_id, snat_target_vswitch_ids, snat_entry_ids
+SUMMARY: README 变量表与输出表覆盖全部变量和输出
+
+EXIT_CODE=0

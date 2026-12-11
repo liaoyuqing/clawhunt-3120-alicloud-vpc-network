@@ -1,0 +1,270 @@
+COMMAND: cd envs/dev; terraform plan -no-color -input=false -out=<tmp>/plan3120.bin
+----------------------------------------------------------------
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.network.alicloud_eip_address.nat will be created
+  + resource "alicloud_eip_address" "nat" {
+      + address_name                       = "member-space-dev-nat-eip"
+      + allocation_id                      = (known after apply)
+      + bandwidth                          = "10"
+      + create_time                        = (known after apply)
+      + deletion_protection                = (known after apply)
+      + description                        = "NAT 网关出网 EIP（唯一公网出口）"
+      + high_definition_monitor_log_status = (known after apply)
+      + id                                 = (known after apply)
+      + instance_charge_type               = (known after apply)
+      + internet_charge_type               = "PayByTraffic"
+      + ip_address                         = (known after apply)
+      + isp                                = "BGP"
+      + mode                               = (known after apply)
+      + name                               = (known after apply)
+      + netmode                            = (known after apply)
+      + payment_type                       = "PayAsYouGo"
+      + resource_group_id                  = (known after apply)
+      + status                             = (known after apply)
+      + tags                               = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+        }
+      + zone                               = (known after apply)
+    }
+
+  # module.network.alicloud_eip_association.nat will be created
+  + resource "alicloud_eip_association" "nat" {
+      + allocation_id = (known after apply)
+      + id            = (known after apply)
+      + instance_id   = (known after apply)
+      + instance_type = "Nat"
+      + mode          = (known after apply)
+    }
+
+  # module.network.alicloud_nat_gateway.this will be created
+  + resource "alicloud_nat_gateway" "this" {
+      + availability_mode     = (known after apply)
+      + bandwidth_package_ids = (known after apply)
+      + deletion_protection   = (known after apply)
+      + description           = "仅承载应用子网 SNAT 出网的 NAT 网关"
+      + eip_bind_mode         = (known after apply)
+      + forward_table_ids     = (known after apply)
+      + icmp_reply_enabled    = (known after apply)
+      + id                    = (known after apply)
+      + instance_charge_type  = (known after apply)
+      + internet_charge_type  = "PayByLcu"
+      + name                  = (known after apply)
+      + nat_gateway_name      = "member-space-dev-nat"
+      + nat_type              = "Enhanced"
+      + network_type          = (known after apply)
+      + payment_type          = "PayAsYouGo"
+      + snat_table_ids        = (known after apply)
+      + specification         = (known after apply)
+      + status                = (known after apply)
+      + tags                  = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+        }
+      + vpc_id                = (known after apply)
+      + vswitch_id            = (known after apply)
+
+      + access_mode (known after apply)
+    }
+
+  # module.network.alicloud_snat_entry.app[0] will be created
+  + resource "alicloud_snat_entry" "app" {
+      + id                = (known after apply)
+      + snat_entry_id     = (known after apply)
+      + snat_ip           = (known after apply)
+      + snat_table_id     = (known after apply)
+      + source_cidr       = (known after apply)
+      + source_vswitch_id = (known after apply)
+      + status            = (known after apply)
+    }
+
+  # module.network.alicloud_snat_entry.app[1] will be created
+  + resource "alicloud_snat_entry" "app" {
+      + id                = (known after apply)
+      + snat_entry_id     = (known after apply)
+      + snat_ip           = (known after apply)
+      + snat_table_id     = (known after apply)
+      + source_cidr       = (known after apply)
+      + source_vswitch_id = (known after apply)
+      + status            = (known after apply)
+    }
+
+  # module.network.alicloud_vpc.this will be created
+  + resource "alicloud_vpc" "this" {
+      + cidr_block                                  = "10.20.0.0/16"
+      + create_time                                 = (known after apply)
+      + description                                 = "会员空间平台 dev 环境业务 VPC"
+      + dns_hostname_status                         = (known after apply)
+      + enable_ipv6                                 = (known after apply)
+      + id                                          = (known after apply)
+      + ipv6_cidr_block                             = (known after apply)
+      + ipv6_cidr_blocks                            = (known after apply)
+      + ipv6_isp                                    = (known after apply)
+      + is_default                                  = (known after apply)
+      + name                                        = (known after apply)
+      + region_id                                   = (known after apply)
+      + resource_group_id                           = (known after apply)
+      + route_table_id                              = (known after apply)
+      + router_id                                   = (known after apply)
+      + router_table_id                             = (known after apply)
+      + secondary_cidr_blocks                       = (known after apply)
+      + status                                      = (known after apply)
+      + system_route_table_route_propagation_enable = (known after apply)
+      + tags                                        = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+        }
+      + user_cidrs                                  = (known after apply)
+      + vpc_name                                    = "member-space-dev-vpc"
+    }
+
+  # module.network.alicloud_vswitch.app[0] will be created
+  + resource "alicloud_vswitch" "app" {
+      + availability_zone    = (known after apply)
+      + cidr_block           = "10.20.0.0/20"
+      + create_time          = (known after apply)
+      + description          = "应用子网（cn-hangzhou-h），经 NAT 网关 SNAT 出网"
+      + enable_ipv6          = (known after apply)
+      + id                   = (known after apply)
+      + ipv6_cidr_block      = (known after apply)
+      + ipv6_cidr_block_mask = (known after apply)
+      + is_default           = (known after apply)
+      + name                 = (known after apply)
+      + status               = (known after apply)
+      + tags                 = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+          + "tier"        = "app"
+          + "zone"        = "cn-hangzhou-h"
+        }
+      + vpc_id               = (known after apply)
+      + vswitch_name         = "member-space-dev-app-1"
+      + zone_id              = "cn-hangzhou-h"
+    }
+
+  # module.network.alicloud_vswitch.app[1] will be created
+  + resource "alicloud_vswitch" "app" {
+      + availability_zone    = (known after apply)
+      + cidr_block           = "10.20.16.0/20"
+      + create_time          = (known after apply)
+      + description          = "应用子网（cn-hangzhou-i），经 NAT 网关 SNAT 出网"
+      + enable_ipv6          = (known after apply)
+      + id                   = (known after apply)
+      + ipv6_cidr_block      = (known after apply)
+      + ipv6_cidr_block_mask = (known after apply)
+      + is_default           = (known after apply)
+      + name                 = (known after apply)
+      + status               = (known after apply)
+      + tags                 = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+          + "tier"        = "app"
+          + "zone"        = "cn-hangzhou-i"
+        }
+      + vpc_id               = (known after apply)
+      + vswitch_name         = "member-space-dev-app-2"
+      + zone_id              = "cn-hangzhou-i"
+    }
+
+  # module.network.alicloud_vswitch.data[0] will be created
+  + resource "alicloud_vswitch" "data" {
+      + availability_zone    = (known after apply)
+      + cidr_block           = "10.20.128.0/20"
+      + create_time          = (known after apply)
+      + description          = "数据子网（cn-hangzhou-h），无 SNAT、无公网 IP"
+      + enable_ipv6          = (known after apply)
+      + id                   = (known after apply)
+      + ipv6_cidr_block      = (known after apply)
+      + ipv6_cidr_block_mask = (known after apply)
+      + is_default           = (known after apply)
+      + name                 = (known after apply)
+      + status               = (known after apply)
+      + tags                 = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+          + "tier"        = "data"
+          + "zone"        = "cn-hangzhou-h"
+        }
+      + vpc_id               = (known after apply)
+      + vswitch_name         = "member-space-dev-data-1"
+      + zone_id              = "cn-hangzhou-h"
+    }
+
+  # module.network.alicloud_vswitch.data[1] will be created
+  + resource "alicloud_vswitch" "data" {
+      + availability_zone    = (known after apply)
+      + cidr_block           = "10.20.144.0/20"
+      + create_time          = (known after apply)
+      + description          = "数据子网（cn-hangzhou-i），无 SNAT、无公网 IP"
+      + enable_ipv6          = (known after apply)
+      + id                   = (known after apply)
+      + ipv6_cidr_block      = (known after apply)
+      + ipv6_cidr_block_mask = (known after apply)
+      + is_default           = (known after apply)
+      + name                 = (known after apply)
+      + status               = (known after apply)
+      + tags                 = {
+          + "cost_center" = "member-space-dev"
+          + "env"         = "dev"
+          + "module"      = "network"
+          + "owner"       = "platform-infra"
+          + "tier"        = "data"
+          + "zone"        = "cn-hangzhou-i"
+        }
+      + vpc_id               = (known after apply)
+      + vswitch_name         = "member-space-dev-data-2"
+      + zone_id              = "cn-hangzhou-i"
+    }
+
+Plan: 10 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + app_subnet_cidrs        = [
+      + "10.20.0.0/20",
+      + "10.20.16.0/20",
+    ]
+  + app_subnet_ids          = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + data_subnet_cidrs       = [
+      + "10.20.128.0/20",
+      + "10.20.144.0/20",
+    ]
+  + data_subnet_ids         = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + nat_eip                 = (known after apply)
+  + snat_target_vswitch_ids = [
+      + (known after apply),
+      + (known after apply),
+    ]
+  + vpc_id                  = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: D:\tf-tmp\plan3120.bin
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "D:\\tf-tmp\\plan3120.bin"
+
+EXIT_CODE=0

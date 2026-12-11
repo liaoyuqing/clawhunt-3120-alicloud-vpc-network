@@ -1,0 +1,10 @@
+COMMAND 1: docker run --rm -v <repo>:/data -w /data ghcr.io/terraform-linters/tflint:v0.66.0 --recursive --no-color --format=default
+VERSION: TFLint 0.66.0 + ruleset.terraform (0.17.0-bundled)
+----------------------------------------------------------------
+
+EXIT_CODE_1=0
+
+COMMAND 2: docker run --rm -v <repo>:/data -w /data ghcr.io/terraform-linters/tflint:v0.66.0 --recursive --no-color --format=json
+----------------------------------------------------------------
+{"issues":[],"errors":[]}
+EXIT_CODE_2=0
